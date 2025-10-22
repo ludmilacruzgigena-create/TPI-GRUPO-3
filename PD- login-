@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KLOKETEN - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <div class="planet"></div>
+      <h1>KLOKETEN</h1>
+    </div>
+
+    <div class="right-panel">
+      <form id="loginForm">
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="username" placeholder="Usuario" required />
+        <input type="password" id="password" placeholder="Contraseña" required />
+        <div class="buttons">
+          <button type="submit" class="btn">Sign In</button>
+          <button type="button" class="btn secondary">Sign Up</button>
+        </div>
+        <p class="forgot">¿Olvidaste tu contraseña?</p>
+        <p id="errorMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+css
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #3b0a45, #1b0a1a);
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  width: 750px;
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+.left-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #f35c43, #d43f8d);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  position: relative;
+}
+
+.planet {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ff9b71, #f35c43);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255, 150, 130, 0.6);
+  margin-bottom: 15px;
+}
+
+.left-panel h1 {
+  letter-spacing: 4px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.right-panel {
+  flex: 1;
+  background: #2c1f2f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 30px;
+}
+
+form {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+form h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+  color: #f35c43;
+}
+
+input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: #3b2a3d;
+  color: #fff;
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.btn {
+  padding: 10px 18px;
+  background: #f35c43;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff7a63;
+}
+
+.btn.secondary {
+  background: #3b2a3d;
+  border: 1px solid #f35c43;
+}
+
+.btn.secondary:hover {
+  background: #f35c43;
+}
+
+.forgot {
+  font-size: 13px;
+  color: #ccc;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.forgot:hover {
+  color: #fff;
+}
+
+#errorMsg {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+js
+
+const form = document.getElementById("loginForm");
+const errorMsg = document.getElementById("errorMsg");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (username === "" || password === "") {
+    errorMsg.textContent = "Por favor, completa todos los campos.";
+  } else if (username === "admin" && password === "1234") {
+    errorMsg.style.color = "#4caf50";
+    errorMsg.textContent = "Bienvenido, Administrador.";
+  } else {
+    errorMsg.textContent = "Usuario o contraseña incorrectos.";
+  }
+});

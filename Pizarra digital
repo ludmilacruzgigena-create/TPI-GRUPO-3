@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KLOKETEN - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <div class="planet"></div>
+      <h1>KLOKETEN</h1>
+    </div>
+
+    <div class="right-panel">
+      <form id="loginForm">
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="username" placeholder="Usuario" required />
+        <input type="password" id="password" placeholder="Contraseña" required />
+        <div class="buttons">
+          <button type="submit" class="btn">Sign In</button>
+          <button type="button" class="btn secondary">Sign Up</button>
+        </div>
+        <p class="forgot">¿Olvidaste tu contraseña?</p>
+        <p id="errorMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
